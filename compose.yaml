@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set a stable JWT_SECRET}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?Set WEBHOOK_SECRET}
+      ENABLE_EVAL: ${ENABLE_EVAL:-0}
+    volumes:
+      - orders:/data
+    restart: unless-stopped
+volumes:
+  orders:
