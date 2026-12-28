@@ -1,5 +1,9 @@
 # Tomato
 
+[Deploy the evaluation API to Render](https://render.com/deploy?repo=https://github.com/Akhil-00001/tomato-dispatch)
+
+The free Blueprint enables test actors and the public mock payment secret. Its SQLite database resets on spin-down, restart or redeploy. For durable hosting, use a persistent disk mounted at /data, set DATABASE=/data/tomato.db, disable evaluation and replace the webhook secret.
+
 A single-city delivery API built with FastAPI and SQLite. One process serves HTTP and SSE. A background thread consumes a persistent dispatch queue.
 
 ## Run locally

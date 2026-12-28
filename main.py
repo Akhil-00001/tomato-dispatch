@@ -36,6 +36,13 @@ async def lifespan(app):
 app = FastAPI(title="Tomato", lifespan=lifespan)
 
 
+@app.get("/health")
+def health():
+    with transaction() as db:
+        db.execute("SELECT 1 FROM queue LIMIT 1")
+    return {"ok": True}
+
+
 @app.exception_handler(Exception)
 @app.exception_handler(HTTPException)
 @app.exception_handler(RequestValidationError)

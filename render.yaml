@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tomato-dispatch
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENABLE_EVAL
+        value: "1"
+      - key: WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: DATABASE
+        value: /tmp/tomato.db
