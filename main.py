@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from pydantic import BaseModel, Field, ValidationError
 from starlette.exceptions import HTTPException
 
@@ -34,6 +34,11 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Tomato", lifespan=lifespan)
+
+
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+def home():
+    return RedirectResponse("/docs")
 
 
 @app.get("/health")

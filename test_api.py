@@ -67,6 +67,12 @@ class API(unittest.TestCase):
         return self.client.post(f"/api/riders/{rider['id']}/offers/{offer['offer_id']}/accept",
                                 headers=auth(rider)).status_code
 
+    def test_home_opens_docs(self):
+        response = self.client.get("/", follow_redirects=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.url.path, "/docs")
+        self.assertIn("SwaggerUIBundle", response.text)
+
     def test_payment_and_access(self):
         with ThreadPoolExecutor(6) as pool:
             jobs = list(pool.map(self.create, ["same"]*6))
